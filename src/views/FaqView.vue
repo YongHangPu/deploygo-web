@@ -22,12 +22,11 @@ const questionCount = flattenFaq().length
   <div class="faq">
     <PageHero
       eyebrow="常见问题"
-      title="关于 deploygo 的常见问题"
-      lead="购买与授权、组件接入、发布与回滚、安全设计，以及开源版与完整版的关系。如果这里没有你的问题，可以通过 GitHub Issues 找到我们。"
+      title="常见问题"
+      lead="购买授权、组件接入、发布回滚、安全设计，以及开源版与完整版的关系。没找到答案就去 GitHub Issues 提。"
       :meta="[
-        { label: '问题数量', value: `${questionCount} 个，分为 4 组` },
-        { label: '结构化数据', value: '本页包含 FAQPage JSON-LD，便于搜索引擎收录' },
-        { label: '反馈', value: '文档或产品问题都可以在 GitHub Issues 提出' },
+        { label: '问题数量', value: `${questionCount} 个，分 4 组` },
+        { label: '反馈', value: '产品与文档问题都可以提 GitHub Issues' },
       ]"
       wide
     />
@@ -72,9 +71,7 @@ const questionCount = flattenFaq().length
           <div class="faq-help__icon"><AppIcon name="terminal" :size="18" /></div>
           <div class="faq-help__body">
             <h2>没有找到答案？</h2>
-            <p>
-              产品使用问题可以在 GitHub Issues 提问；购买与授权相关问题可以在定价页提交购买意向，或直接通过页面底部的方式联系我们。
-            </p>
+            <p>产品问题去 GitHub Issues；购买与授权相关问题在定价页提交意向即可。</p>
           </div>
           <div class="faq-help__actions">
             <RouterLink to="/pricing" class="btn btn--secondary btn--sm">查看定价</RouterLink>
@@ -89,7 +86,7 @@ const questionCount = flattenFaq().length
 
     <CtaBand
       title="先下载，再提问"
-      description="很多问题在跑通一次发布之后就消失了。90 天试用不需要注册，装好就能验证完整流程。"
+      description="很多问题在跑通一次发布之后就消失了。90 天试用不需要注册。"
     >
       <template #actions>
         <RouterLink to="/download" class="btn btn--primary">下载桌面端</RouterLink>
@@ -131,12 +128,17 @@ const questionCount = flattenFaq().length
   justify-content: space-between;
   gap: 8px;
   padding: 8px 0 8px 14px;
+  border-left: 1px solid transparent;
+  margin-left: -1px;
   color: var(--text-secondary);
   font-size: 13.5px;
-  transition: color var(--dur-fast) var(--ease);
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
 }
 
 .faq__nav-link:hover {
+  border-left-color: var(--accent-blue);
   color: var(--accent-blue);
 }
 

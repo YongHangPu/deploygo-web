@@ -58,6 +58,20 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.code-block {
+  position: relative;
+}
+
+/* 顶边激光：代码块在深色页面里靠这条线被「点亮」 */
+.code-block::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-blue-line), transparent);
+}
+
 .code-block__copy {
   display: inline-flex;
   align-items: center;
@@ -79,8 +93,8 @@ onBeforeUnmount(() => {
 }
 
 .code-block__copy:hover {
-  border-color: var(--border);
-  background: var(--bg-hover);
+  border-color: var(--accent-blue-line);
+  background: var(--accent-blue-soft);
   color: var(--text-primary);
 }
 

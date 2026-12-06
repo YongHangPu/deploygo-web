@@ -80,14 +80,32 @@ const monthlyPrice = computed(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--bg-panel-gradient);
+  overflow: hidden;
   transition:
     border-color var(--dur) var(--ease),
-    transform var(--dur) var(--ease);
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+/* hover 时顶部掠过的辉光带 */
+.plan-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
 }
 
 .plan-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.plan-card:hover::before {
+  opacity: 1;
 }
 
 .plan-card--featured {
@@ -97,6 +115,10 @@ const monthlyPrice = computed(() => {
     inset 0 1px 0 var(--accent-blue-soft),
     0 0 0 1px var(--accent-blue-soft),
     var(--shadow-md);
+}
+
+.plan-card--featured::before {
+  opacity: 1;
 }
 
 .plan-card__head {
@@ -179,5 +201,11 @@ const monthlyPrice = computed(() => {
 
 .plan-card__features li {
   font-size: 13.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card:hover {
+    transform: none;
+  }
 }
 </style>

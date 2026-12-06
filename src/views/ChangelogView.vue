@@ -38,8 +38,7 @@ const meta = computed(() => [
     label: '最新版本',
     value: latest.value ? `${formatVersionTag(latest.value.tag)} · ${formatDate(latest.value.publishedAt)}` : '等待加载',
   },
-  { label: '更新条目', value: `${releases.value.length} 个版本记录` },
-  { label: '来源', value: '后台 releases 数据，构建时回退到 CHANGELOG.md 内容' },
+  { label: '记录数', value: `${releases.value.length} 个版本` },
 ])
 </script>
 
@@ -48,7 +47,7 @@ const meta = computed(() => [
     <PageHero
       eyebrow="更新日志"
       title="每个版本改了什么"
-      lead="桌面端的版本更新记录，按发布时间倒序排列。发布新版本时，同样的内容会出现在应用内的更新提示里。"
+      lead="按发布时间倒序。发布新版本时，同样的内容会出现在应用内的更新提示里。"
       :meta="meta"
       wide
     />
@@ -126,7 +125,7 @@ const meta = computed(() => [
 
     <CtaBand
       title="用上最新版本"
-      description="桌面端内置应用内更新检查；如果当前版本较旧，也可以直接从下载页获取最新安装包。"
+      description="桌面端内置应用内更新检查；版本较旧时也可以直接从下载页获取最新安装包。"
     >
       <template #actions>
         <RouterLink to="/download" class="btn btn--primary">下载桌面端</RouterLink>
@@ -146,7 +145,7 @@ const meta = computed(() => [
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px 32px;
-  padding: 24px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -163,20 +162,13 @@ const meta = computed(() => [
   letter-spacing: 0.04em;
 }
 
-.timeline__tag {
-  padding: 2px 7px;
-  border: 1px solid var(--accent-blue-line);
-  border-radius: 5px;
-  background: var(--accent-blue-soft);
-  color: var(--text-chip-blue);
-  font-size: 11.5px;
-}
-
 .timeline__title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 10px;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.01em;
 }
 
 .timeline__version {
@@ -187,9 +179,9 @@ const meta = computed(() => [
 }
 
 .timeline__name {
+  color: var(--text-secondary);
   font-size: 0.82em;
   font-weight: 600;
-  color: var(--text-secondary);
   letter-spacing: 0;
 }
 
@@ -199,11 +191,6 @@ const meta = computed(() => [
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-}
-
-.timeline__title {
-  font-size: clamp(18px, 2vw, 22px);
-  letter-spacing: -0.01em;
 }
 
 .timeline__link {
@@ -272,7 +259,7 @@ const meta = computed(() => [
 
 @media (min-width: 760px) {
   .timeline__item {
-    grid-template-columns: 176px minmax(0, 1fr);
+    grid-template-columns: 156px minmax(0, 1fr);
   }
 
   .timeline__aside {

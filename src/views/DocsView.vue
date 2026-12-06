@@ -4,6 +4,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import CodeBlock from '@/components/CodeBlock.vue'
 import FaqAccordion from '@/components/FaqAccordion.vue'
 import PageHero from '@/components/PageHero.vue'
+import DocsTocVisual from '@/components/visual/DocsTocVisual.vue'
 import { useActiveSection } from '@/composables/useActiveSection'
 import { CACHE_RULES } from '@/data/content'
 import { pickFaqItems } from '@/data/faq'
@@ -34,7 +35,7 @@ usePageHead({
 
 const SECTIONS = [
   { id: 'install', title: '安装桌面端' },
-  { id: 'component', title: '挂载更新通知组件' },
+  { id: 'component', title: '挂载通知组件' },
   { id: 'build', title: '构建' },
   { id: 'version-json', title: 'version.json 约定' },
   { id: 'nginx-cache', title: 'Nginx 缓存配置' },
@@ -56,6 +57,35 @@ function selectFramework(key: FrameworkKey): void {
 }
 
 const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
+
+/** 安装三步：短句，删掉复述 */
+const INSTALL_STEPS = [
+  {
+    title: '下载并校验安装包',
+    text: '按系统与芯片选择，下载后用页面给的 sha256 校验。',
+  },
+  {
+    title: '在「服务器」页添加服务器',
+    text: '填写名称、主机地址、端口、用户名与认证方式（密码或 SSH 密钥）。',
+  },
+  {
+    title: '添加项目并关联服务器',
+    text: '填写构建产物目录、线上发布目录与保留版本数。',
+  },
+]
+
+const VERSION_RULES = [
+  '放在站点根目录，与 index.html 同级，通过 /version.json 访问。',
+  '用 deploygo 发布时自动生成，不需要手工维护。',
+  '自己写发布脚本时，每次发布后更新这个文件。',
+  '不要强缓存，否则组件会一直读到旧内容。',
+]
+
+const RELEASE_RULES = [
+  '重复发布拦截：产物与上次内容一致时直接拦截并提示。',
+  '保留版本数：超出配置的旧版本自动清理。',
+  '失败处理：任一步失败都不破坏当前 live 版本，可重试或回滚。',
+]
 </script>
 
 <template>
@@ -63,9 +93,13 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
     <PageHero
       eyebrow="文档"
       title="接入 deploygo 发布流程"
-      lead="从安装桌面端到完成第一次发布。业务项目只需要挂载一个更新通知组件，构建方式完全不变。"
+      lead="从安装桌面端到完成第一次发布。业务项目只需要挂载一个通知组件，构建方式不变。"
       wide
-    />
+    >
+      <template #visual>
+        <DocsTocVisual :sections="SECTIONS" />
+      </template>
+    </PageHero>
 
     <div class="container container--wide docs__layout">
       <aside class="docs__toc">
@@ -83,7 +117,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
             </a>
           </nav>
           <div class="docs__toc-foot">
-            <p>遇到文档没覆盖的问题？</p>
+            <p>没覆盖到的问题？</p>
             <RouterLink to="/faq" class="docs__toc-more">
               查看全部常见问题
               <AppIcon name="arrow-right" :size="13" />
@@ -95,49 +129,29 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
       <div class="docs__content">
         <section id="install" class="docs-section">
           <h2>安装桌面端</h2>
-          <p class="prose">
-            桌面端包含完整部署引擎，Windows / macOS / Linux 均有安装包，提供 90 天免费试用，不需要注册账号。安装后首次启动即可添加服务器。
-          </p>
+          <p class="docs-lead">桌面端含完整部署引擎，三个平台都有安装包，90 天试用，不用注册账号。</p>
           <ol class="docs-steps">
-            <li>
-              <span class="docs-steps__index mono">1</span>
+            <li v-for="(step, index) in INSTALL_STEPS" :key="step.title">
+              <span class="docs-steps__index mono">{{ index + 1 }}</span>
               <div>
-                <p class="docs-steps__title">从下载页选择对应平台的安装包</p>
-                <p class="docs-steps__text">按芯片与系统选择，下载后用页面提供的 sha256 校验文件完整性。</p>
-              </div>
-            </li>
-            <li>
-              <span class="docs-steps__index mono">2</span>
-              <div>
-                <p class="docs-steps__title">打开应用，在「服务器」页添加服务器</p>
-                <p class="docs-steps__text">
-                  需要填写服务器名称、主机地址、端口、用户名与认证方式（密码或 SSH 密钥）。密码会以 AES-256-GCM 加密后保存在本地。
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="docs-steps__index mono">3</span>
-              <div>
-                <p class="docs-steps__title">添加项目并关联服务器</p>
-                <p class="docs-steps__text">
-                  填写本地构建产物目录、线上发布目录与保留版本数。deploygo 会自动推导同级的 releases 目录。
-                </p>
+                <p class="docs-steps__title">{{ step.title }}</p>
+                <p class="docs-steps__text">{{ step.text }}</p>
               </div>
             </li>
           </ol>
           <div class="docs-callout">
             <AppIcon name="info" :size="15" />
             <p>
-              服务器只需要可用的 Linux 环境与 SSH 访问权限，不需要预装额外脚本或部署代理。
+              「服务器」页填的密码与密钥口令会以 <strong>AES-256-GCM</strong> 加密后保存在本机用户数据目录，不会上传到任何地方。
+              <RouterLink to="/features#security">查看安全设计</RouterLink>
             </p>
           </div>
         </section>
 
         <section id="component" class="docs-section">
-          <h2>挂载更新通知组件</h2>
-          <p class="prose">
-            组件负责轮询线上 <code>version.json</code>，发现版本变化时提示用户刷新页面。它不依赖桌面端，任何按约定生成
-            <code>version.json</code> 的发布流程都可以使用。
+          <h2>挂载通知组件</h2>
+          <p class="docs-lead">
+            组件轮询线上 <code>version.json</code>，版本变化时提示用户刷新。不依赖桌面端。
           </p>
 
           <div class="docs-tabs">
@@ -194,7 +208,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
                 </li>
                 <li class="kv-list__row">
                   <span class="kv-list__key">页面可见</span>
-                  <span class="kv-list__value">恢复可见 1 秒后补一次检查</span>
+                  <span class="kv-list__value">恢复可见 1 秒后补一次</span>
                 </li>
                 <li class="kv-list__row">
                   <span class="kv-list__key">点「稍后」</span>
@@ -206,7 +220,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
                 </li>
                 <li class="kv-list__row">
                   <span class="kv-list__key">请求地址</span>
-                  <span class="kv-list__value"><code>version.json?t=时间戳</code>，避免被缓存</span>
+                  <span class="kv-list__value"><code>version.json?t=时间戳</code>，避开缓存</span>
                 </li>
               </ul>
             </div>
@@ -215,39 +229,30 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
 
         <section id="build" class="docs-section">
           <h2>构建</h2>
-          <p class="prose">
-            构建方式不变。deploygo 只读取构建产物目录，不接管构建流程，也不需要新增构建插件或环境变量。
-          </p>
+          <p class="docs-lead">构建方式不变。deploygo 只读构建产物目录，不接管构建流程。</p>
           <CodeBlock :code="BUILD_SNIPPET" filename="构建命令" />
           <div class="docs-callout">
             <AppIcon name="info" :size="15" />
             <p>
-              构建产物目录通常选择 <code>dist</code>。如果 dist 外层还包了一层目录（例如
-              <code>dist/app</code>），deploygo 也能自动识别最终产物所在的子目录。
+              产物目录通常选 <code>dist</code>。外层多包了一层（如 <code>dist/app</code>）也能自动识别最终产物子目录。
             </p>
           </div>
         </section>
 
         <section id="version-json" class="docs-section">
           <h2>version.json 约定</h2>
-          <p class="prose">
-            站点根目录需要一个 <code>version.json</code>，其中 <code>version</code> 字段是必需的，其余字段可以自由附加。更新通知组件只读取
-            <code>version</code> 并与首次加载时的值比较。
+          <p class="docs-lead">
+            站点根目录需要一个 <code>version.json</code>，<code>version</code> 字段必需，其余字段自由附加。
           </p>
           <CodeBlock :code="VERSION_JSON_SAMPLE" filename="version.json" />
           <ul class="docs-rules">
-            <li>文件位置：静态站点根目录，与 index.html 同级，通过 <code>/version.json</code> 可访问。</li>
-            <li>使用 deploygo 发布时由部署引擎自动生成，不需要手工维护。</li>
-            <li>自行实现发布脚本时，需要在每次发布后更新这个文件，内容变化即视为新版本。</li>
-            <li>不要对 version.json 做强缓存，否则组件会一直读到旧内容。</li>
+            <li v-for="rule in VERSION_RULES" :key="rule">{{ rule }}</li>
           </ul>
         </section>
 
         <section id="nginx-cache" class="docs-section">
           <h2>Nginx 缓存配置</h2>
-          <p class="prose">
-            更新提示不出现，九成是缓存策略问题。核心只有一条规则：入口文件与版本文件每次回源，带 hash 的资源长期缓存。
-          </p>
+          <p class="docs-lead">更新提示不出现，九成是缓存问题。核心只有一条：入口与版本文件每次回源。</p>
 
           <div class="table-wrap" tabindex="0">
             <table class="data-table">
@@ -274,8 +279,8 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
 
         <section id="release" class="docs-section">
           <h2>发布与回滚</h2>
-          <p class="prose">
-            每次发版的日常动作只有两步：先在业务项目构建，再回到桌面端点「一键部署」。deploygo 会按固定顺序完成远端发布，并把结果写入部署历史。
+          <p class="docs-lead">
+            每次发版两步：先在业务项目构建，再回桌面端点「一键部署」。部署顺序固定，结果写入部署历史。
           </p>
 
           <div class="docs-release">
@@ -290,13 +295,11 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
           </div>
 
           <h3 class="docs-subtitle">回滚</h3>
-          <p class="prose">
-            打开部署历史，找到目标版本，点击回滚即可。回滚复用内置发布流程，只是把 live 重新指向历史 release，不会重新上传产物。
+          <p class="docs-lead">
+            打开部署历史，找到目标版本点回滚。回滚只把 live 重指到历史 release，不重新上传产物。
           </p>
           <ul class="docs-rules">
-            <li>重复发布拦截：本次产物与最近一次发布内容一致时，会直接拦截并提示。</li>
-            <li>保留版本数：超过配置数量的旧版本会被自动清理，历史里同时移除。</li>
-            <li>失败处理：任一步骤失败都不会破坏当前 live 版本，可以直接重试或回滚。</li>
+            <li v-for="rule in RELEASE_RULES" :key="rule">{{ rule }}</li>
           </ul>
         </section>
 
@@ -366,6 +369,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
 .docs__toc-link.is-active {
   border-left-color: var(--accent-blue);
   color: var(--accent-blue);
+  box-shadow: inset 2px 0 12px -6px var(--accent-blue);
 }
 
 .docs__toc-foot {
@@ -391,14 +395,14 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
 /* —— 内容区 —— */
 .docs__content {
   display: grid;
-  gap: clamp(36px, 4.5vw, 56px);
+  gap: clamp(34px, 4.5vw, 52px);
   min-width: 0;
 }
 
 .docs-section {
   scroll-margin-top: calc(var(--header-h) + 24px);
   display: grid;
-  gap: 16px;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -408,8 +412,27 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.docs-section .prose {
+/* 正文统一 14.5px，比原来的 prose 更紧凑 */
+.docs-lead {
+  max-width: 68ch;
+  color: var(--text-secondary);
   font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.docs-lead code,
+.docs-section code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-inset);
+  font-size: 0.9em;
+  color: var(--text-code-inline);
+}
+
+.docs-lead a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-blue-line);
+  text-underline-offset: 3px;
 }
 
 .docs-subtitle {
@@ -435,7 +458,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   width: 22px;
   height: 22px;
   margin-top: 2px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent-blue-line);
   border-radius: 50%;
   color: var(--accent-blue);
   font-size: 11px;
@@ -448,7 +471,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
 }
 
 .docs-steps__text {
-  margin-top: 4px;
+  margin-top: 3px;
   color: var(--text-secondary);
   font-size: 13.5px;
   line-height: 1.7;
@@ -458,7 +481,7 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   display: flex;
   align-items: start;
   gap: 10px;
-  padding: 13px 15px;
+  padding: 12px 15px;
   border: 1px solid var(--border-subtle);
   border-left: 2px solid var(--accent-blue);
   border-radius: var(--radius-sm);
@@ -474,12 +497,15 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   color: var(--accent-blue);
 }
 
-.docs-callout code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-inset);
-  font-size: 0.9em;
-  color: var(--text-code-inline);
+.docs-callout strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.docs-callout a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-blue-line);
+  text-underline-offset: 3px;
 }
 
 .docs-tabs {
@@ -504,14 +530,6 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   color: var(--text-muted);
   font-size: 12.5px;
   line-height: 1.6;
-}
-
-.docs-mount__note code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-inset);
-  font-size: 0.92em;
-  color: var(--text-code-inline);
 }
 
 .docs-mount__side {
@@ -543,11 +561,6 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   font-size: 12.5px;
 }
 
-.docs-mount__side code {
-  font-size: 0.92em;
-  color: var(--text-code-inline);
-}
-
 .docs-rules {
   display: grid;
   gap: 8px;
@@ -571,15 +584,6 @@ const faqItems = pickFaqItems(['build', 'component', 'no-prompt', 'failure'])
   height: 5px;
   border-radius: 50%;
   background: var(--accent-blue-line);
-}
-
-.docs-rules code,
-.docs-section .prose code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-inset);
-  font-size: 0.9em;
-  color: var(--text-code-inline);
 }
 
 .docs-release {

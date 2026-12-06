@@ -4,6 +4,7 @@ import AppIcon from '@/components/AppIcon.vue'
 import CtaBand from '@/components/CtaBand.vue'
 import CodeBlock from '@/components/CodeBlock.vue'
 import PageHero from '@/components/PageHero.vue'
+import PlatformDownloadVisual from '@/components/visual/PlatformDownloadVisual.vue'
 import { fetchDownloads } from '@/api/public'
 import { usePublicData } from '@/composables/usePublicData'
 import {
@@ -88,9 +89,9 @@ function downloadSource(): void {
 }
 
 const meta = computed(() => [
-  { label: '最新版本', value: `${currentVersion.value}，桌面端与开源仓库同源同版本号` },
-  { label: '安装包', value: 'Windows / macOS / Linux，共 5 个平台安装包' },
-  { label: '更新组件', value: '8 个文件，覆盖 Vue 3 / Vue 2 / React / Angular / Svelte / 纯 JS' },
+  { label: '最新版本', value: `${currentVersion.value}` },
+  { label: '平台', value: 'Windows / macOS / Linux' },
+  { label: '通知组件', value: '8 个文件，覆盖 6 个框架' },
 ])
 </script>
 
@@ -99,18 +100,20 @@ const meta = computed(() => [
     <PageHero
       eyebrow="下载"
       title="下载 deploygo 桌面端"
-      lead="桌面端包含完整部署引擎，提供 90 天免费试用，无需注册。更新通知组件是独立的源码文件，即使不使用桌面端也可以直接接入。"
+      lead="桌面端含完整部署引擎，提供 90 天免费试用，无需注册。更新通知组件是独立源码，不用桌面端也能接入。"
       :meta="meta"
       wide
-    />
+    >
+      <template #visual>
+        <PlatformDownloadVisual :downloads="downloads" />
+      </template>
+    </PageHero>
 
     <section class="section section--tight">
       <div class="container container--wide">
         <div class="section-head">
           <h2>选择你的平台</h2>
-          <p>
-            安装包来自后台 downloads 配置，通常由 Cloudreve 或 GitHub Releases 分发。下载后可用下方 sha256 校验文件完整性。
-          </p>
+          <p>下载后可用 sha256 校验文件完整性。</p>
         </div>
 
         <div class="platforms">
@@ -169,9 +172,7 @@ const meta = computed(() => [
 
         <p class="downloads-note">
           <AppIcon name="info" :size="14" />
-          <span>
-            下载地址与校验值由后台维护，页面展示的是最新一次同步的数据。若后端接口不可用，则展示官方 Releases 页面作为兜底入口。
-          </span>
+          <span>下载地址与校验值由后台维护；接口不可用时展示官方 Releases 页面兜底。</span>
         </p>
       </div>
     </section>
@@ -182,20 +183,14 @@ const meta = computed(() => [
           <div class="span-7">
             <div class="section-head">
               <h2>更新通知组件</h2>
-              <p>
-                8 个源码文件，覆盖 6 个框架。组件只做一件事：轮询线上 version.json，发现新版本时提示用户刷新。它不依赖 deploygo 桌面端，可以独立用于任何按约定生成 version.json 的发布流程。
-              </p>
+              <p>只做一件事：轮询线上 version.json，发现新版本时提示用户刷新。零第三方依赖，可以独立用于任何按约定生成 version.json 的发布流程。</p>
             </div>
           </div>
           <div class="span-5 templates-intro__side">
             <ul class="kv-list">
               <li class="kv-list__row">
                 <span class="kv-list__key">轮询间隔</span>
-                <span class="kv-list__value">默认 60 秒，页面重新可见时会补一次检查</span>
-              </li>
-              <li class="kv-list__row">
-                <span class="kv-list__key">依赖</span>
-                <span class="kv-list__value">零第三方依赖，直接放进项目即可</span>
+                <span class="kv-list__value">默认 60 秒，页面重新可见时补一次</span>
               </li>
               <li class="kv-list__row">
                 <span class="kv-list__key">协议</span>
@@ -283,8 +278,8 @@ const meta = computed(() => [
               <p class="visually-hidden" role="status">{{ actionMessage }}</p>
 
               <p class="templates__hint">
-                推荐放到业务项目的 components 目录，挂载方式见
-                <RouterLink to="/docs">接入文档</RouterLink>。
+                推荐放进业务项目的 components 目录，挂载方式见
+                <RouterLink to="/docs#component">接入文档</RouterLink>。
               </p>
             </aside>
           </div>
@@ -328,7 +323,7 @@ const meta = computed(() => [
       <div class="container container--wide">
         <div class="section-head">
           <h2>安装说明</h2>
-          <p>三个平台的安装要点。桌面端首次启动后，在「服务器」页填写 SSH 信息即可开始。</p>
+          <p>首次启动后在「服务器」页填写 SSH 信息即可开始。</p>
         </div>
 
         <div class="install-grid">
@@ -344,14 +339,14 @@ const meta = computed(() => [
         </div>
 
         <p class="platform-note">
-          系统要求：Windows 10 及以上、macOS 12 及以上、主流 x86_64 / arm64 Linux 发行版。桌面端需要能直连目标服务器的 SSH。
+          系统要求：Windows 10 及以上、macOS 12 及以上、主流 x86_64 / arm64 Linux。桌面端需要能直连目标服务器的 SSH。
         </p>
       </div>
     </section>
 
     <CtaBand
       title="装好之后，先跑一次真实发布"
-      description="90 天试用覆盖完整部署引擎。配置服务器与项目，完成第一次一键部署，比看十页文档更直接。"
+      description="配好服务器与项目，完成第一次一键部署，比看十页文档更直接。"
     >
       <template #actions>
         <RouterLink to="/docs" class="btn btn--primary">阅读接入文档</RouterLink>
@@ -364,7 +359,7 @@ const meta = computed(() => [
 <style scoped>
 .platforms {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .platform {
@@ -372,12 +367,17 @@ const meta = computed(() => [
   border-radius: var(--radius-lg);
   background: var(--bg-card-soft-gradient);
   overflow: hidden;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.platform:hover {
+  border-color: var(--border-strong);
 }
 
 .platform__head {
   display: grid;
   gap: 6px;
-  padding: 18px 20px 14px;
+  padding: 16px 20px 14px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -394,9 +394,9 @@ const meta = computed(() => [
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent-blue-line);
   border-radius: 8px;
-  background: var(--bg-inset);
+  background: var(--accent-blue-soft);
   color: var(--accent-blue);
 }
 
@@ -417,7 +417,7 @@ const meta = computed(() => [
 .download-item {
   display: grid;
   gap: 12px;
-  padding: 16px 20px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -476,7 +476,7 @@ const meta = computed(() => [
   display: flex;
   align-items: start;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 16px;
   color: var(--text-muted);
   font-size: 12.5px;
   line-height: 1.65;
@@ -490,7 +490,7 @@ const meta = computed(() => [
 /* —— 组件区 —— */
 .templates-intro {
   align-items: start;
-  margin-bottom: clamp(24px, 3vw, 36px);
+  margin-bottom: clamp(22px, 3vw, 32px);
 }
 
 .templates-intro .section-head {
@@ -503,7 +503,7 @@ const meta = computed(() => [
 
 .templates {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .templates__toolbar {

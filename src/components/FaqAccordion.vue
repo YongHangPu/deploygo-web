@@ -60,4 +60,31 @@ function toggle(id: string): void {
   font-weight: inherit;
   letter-spacing: normal;
 }
+
+/* 展开态左侧亮线 + 轻微辉光，和深色背景区分开 */
+.accordion__item {
+  position: relative;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.accordion__item[data-open='true'] {
+  background: linear-gradient(90deg, var(--accent-blue-soft), transparent 55%);
+}
+
+.accordion__item[data-open='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--accent-blue);
+  box-shadow: 0 0 12px var(--accent-blue-line);
+}
+
+.accordion__trigger {
+  padding-inline: 14px 2px;
+}
+
+.accordion__panel {
+  padding-inline: 14px 2px;
+}
 </style>
