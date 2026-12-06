@@ -6,39 +6,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0d1117" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="dark" />
     <script>
-      // 在首屏渲染前应用主题，避免深色/浅色闪烁；默认深色，支持跟随系统。
-      ;(function () {
-        try {
-          var stored = localStorage.getItem('deploygo-theme')
-          if (stored !== 'dark' && stored !== 'light' && stored !== 'system') stored = 'dark'
-          var prefersLight =
-            typeof window.matchMedia === 'function' &&
-            window.matchMedia('(prefers-color-scheme: light)').matches
-          var theme = stored === 'system' ? (prefersLight ? 'light' : 'dark') : stored
-          var root = document.documentElement
-          root.dataset.theme = theme
-          root.dataset.themeMode = stored
-          root.style.colorScheme = theme
-          var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7f9' : '#0d1117')
-        } catch (error) {
-          /* localStorage 不可用时保持默认深色 */
-        }
-      })()
+      // 全站只有深色主题，首屏渲染前直接锁定，不读 localStorage / 系统偏好。
+      document.documentElement.style.colorScheme = 'dark'
+      document.documentElement.dataset.theme = 'dark'
     </script>
     <meta
       name="description"
-      content="deploygo 是一款面向前端静态项目的桌面端部署工具，提供一键部署、版本管理、重复发布拦截与快速回滚能力。"
+      content="轻舟工作室出品的 deploygo 是面向前端静态项目的桌面端部署工具：一键部署、零停机发布、重复发布拦截与一键回滚，支持 Vue、React、Angular、Svelte。"
     />
-    <title>deploygo · 让前端发布更稳、更简单</title>
+    <title>轻舟工作室 · 让前端发布更稳、更简单</title>
   </head>
   <body>
     <div id="app"></div>
     <noscript>
       <p style="padding: 24px; font-family: system-ui, sans-serif; color: #e6edf3; background: #0d1117">
-        deploygo 官网需要 JavaScript 才能展示完整体验。你也可以直接访问
+        轻舟工作室官网需要 JavaScript 才能展示完整体验。你也可以直接访问
         <a href="https://github.com/YongHangPu/deploygo" style="color: #58a6ff">GitHub 仓库</a>
         了解项目。
       </p>

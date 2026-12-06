@@ -1,50 +1,62 @@
 /* ==========================================================================
-   deploygo 官网设计令牌
-   来源：deploy/CONTRACT.md 第 2 节（颜色、字体、圆角必须与契约一致）
-   扩展令牌：栅格、间距、阴影、动效、层级
+   deploygo 官网设计令牌 —— 深色极简黑
+   风格取向：中性近黑底色、极细边界、强字重对比、几乎不用色彩点缀。
+   令牌名保持向后兼容：只升级取值、只新增，不删不改名。
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* —— 品牌基础色（契约） —— */
-  --bg-primary: #0d1117;
-  --bg-secondary: #11161f;
-  --bg-elevated: #151b24;
-  --bg-card: #161b22;
-  --bg-hover: #1d2735;
-  --border: #30363d;
-  --border-subtle: #222b36;
-  --text-primary: #e6edf3;
-  --text-secondary: #b6c2cf;
-  --text-muted: #8b949e;
-  --accent-blue: #58a6ff;
-  --accent-green: #3fb950;
-  --accent-yellow: #d29922;
-  --accent-red: #f85149;
-  --accent-purple: #bc8cff;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* —— 中性色阶：从近黑到高亮白，不带色相偏移 —— */
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #111113;
+  --bg-elevated: #161618;
+  --bg-card: #131315;
+  --bg-hover: #1c1c1f;
+  --border: #2a2a2e;
+  --border-subtle: #1e1e21;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1a6;
+  --text-muted: #6e6e76;
+
+  /* —— 强调色：只保留一个主色，用于链接与关键状态 —— */
+  --accent-blue: #e8e8ea;
+  --accent-green: #6ee7a0;
+  --accent-yellow: #e5c07b;
+  --accent-red: #f87171;
+  --accent-purple: #c4b5fd;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
   /* —— 扩展：层级与表面 —— */
-  --bg-inset: #0a0e14;
-  --bg-code: #090d12;
-  --bg-chip: #131922;
-  --border-strong: #3d444d;
-  --text-inverse: #06121f;
+  --bg-inset: #0d0d0f;
+  --bg-code: #0c0c0e;
+  --bg-chip: #16161a;
+  --border-strong: #3f3f46;
+  --text-inverse: #0a0a0b;
 
-  --accent-blue-soft: rgba(88, 166, 255, 0.12);
-  --accent-blue-line: rgba(88, 166, 255, 0.32);
-  --accent-green-soft: rgba(63, 185, 80, 0.12);
-  --accent-green-line: rgba(63, 185, 80, 0.32);
-  --accent-yellow-soft: rgba(210, 153, 34, 0.12);
-  --accent-yellow-line: rgba(210, 153, 34, 0.3);
-  --accent-red-soft: rgba(248, 81, 73, 0.12);
-  --accent-red-line: rgba(248, 81, 73, 0.32);
+  --accent-blue-soft: rgba(244, 244, 245, 0.06);
+  --accent-blue-line: rgba(244, 244, 245, 0.18);
+  --accent-green-soft: rgba(110, 231, 160, 0.1);
+  --accent-green-line: rgba(110, 231, 160, 0.28);
+  --accent-yellow-soft: rgba(229, 192, 123, 0.1);
+  --accent-yellow-line: rgba(229, 192, 123, 0.26);
+  --accent-red-soft: rgba(248, 113, 113, 0.1);
+  --accent-red-line: rgba(248, 113, 113, 0.28);
+
+  /* —— 辅助色：保留令牌名以免引用断裂，取值拉回中性 —— */
+  --accent-cyan: #d4d4d8;
+  --accent-cyan-soft: rgba(244, 244, 245, 0.05);
+  --accent-cyan-line: rgba(244, 244, 245, 0.16);
+  --accent-teal: #a1a1a6;
+  --accent-teal-soft: rgba(244, 244, 245, 0.05);
+  --accent-violet: #a1a1a6;
+  --accent-violet-soft: rgba(244, 244, 245, 0.05);
 
   /* —— 字体族：中文回退放在 body 专用变量里，--font-sans 保持契约原值 —— */
   --font-body: 'Manrope Variable', 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
@@ -53,23 +65,23 @@
     'Liberation Mono', 'Microsoft YaHei', monospace;
 
   /* —— 布局 —— */
-  --container: 1200px;
-  --container-wide: 1320px;
-  --gutter: clamp(20px, 5vw, 48px);
-  --section-y: clamp(64px, 8vw, 112px);
+  --container: 1080px;
+  --container-wide: 1200px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --section-y: clamp(72px, 9vw, 132px);
   --header-h: 64px;
 
-  /* —— 阴影：全部带背景色偏，避免纯黑投影 —— */
-  --shadow-sm: 0 1px 2px rgba(1, 5, 10, 0.5);
-  --shadow-md: 0 18px 40px -28px rgba(1, 6, 12, 0.9);
-  --shadow-lg: 0 32px 80px -40px rgba(1, 6, 12, 0.95);
-  --shadow-blue: 0 16px 44px -24px rgba(88, 166, 255, 0.45);
+  /* —— 阴影：几乎不用，仅弹层使用 —— */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 12px 32px -18px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 24px 60px -28px rgba(0, 0, 0, 0.95);
+  --shadow-blue: none;
 
-  /* —— 动效 —— */
+  /* —— 动效：只保留极短的过渡，不做循环动画 —— */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 140ms;
-  --dur: 240ms;
-  --dur-slow: 560ms;
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 240ms;
 
   /* —— 层级 —— */
   --z-header: 50;
@@ -79,172 +91,94 @@
 }
 
 /* ==========================================================================
-   主题语义令牌：深色（默认）
-   这些令牌只被主题相关的面/文字使用，方便浅色主题整体覆盖。
+   主题语义令牌：深色（全站唯一主题）
    ========================================================================== */
 
 :root {
-  --bg-header: rgba(13, 17, 23, 0.72);
-  --bg-header-scrolled: rgba(11, 15, 21, 0.94);
-  --bg-mobile-menu: rgba(11, 15, 21, 0.98);
+  --bg-header: rgba(10, 10, 11, 0.72);
+  --bg-header-scrolled: rgba(10, 10, 11, 0.94);
+  --bg-mobile-menu: #0a0a0b;
 
-  --bg-panel-gradient: linear-gradient(180deg, rgba(21, 27, 36, 0.92), rgba(15, 20, 28, 0.92));
-  --bg-panel-strong-gradient: linear-gradient(180deg, rgba(25, 33, 45, 0.96), rgba(16, 21, 29, 0.96));
-  --bg-card-gradient: linear-gradient(180deg, rgba(20, 26, 35, 0.9), rgba(16, 21, 29, 0.9));
-  --bg-card-soft-gradient: linear-gradient(180deg, rgba(21, 27, 36, 0.7), rgba(14, 19, 26, 0.72));
-  --bg-card-soft-gradient-2: linear-gradient(180deg, rgba(21, 27, 36, 0.82), rgba(14, 19, 26, 0.86));
-  --bg-card-soft-gradient-3: linear-gradient(180deg, rgba(21, 27, 36, 0.8), rgba(14, 19, 26, 0.82));
+  --bg-panel-gradient: var(--bg-secondary);
+  --bg-panel-strong-gradient: var(--bg-elevated);
+  --bg-card-gradient: var(--bg-card);
+  --bg-card-soft-gradient: var(--bg-secondary);
+  --bg-card-soft-gradient-2: var(--bg-card);
+  --bg-card-soft-gradient-3: var(--bg-card);
 
-  --bg-soft-panel: rgba(17, 22, 31, 0.55);
-  --bg-soft-panel-2: rgba(17, 22, 31, 0.6);
-  --bg-soft-panel-strong: rgba(17, 22, 31, 0.9);
-  --bg-soft-dark: rgba(13, 17, 23, 0.45);
-  --bg-hero-fact: rgba(13, 17, 23, 0.45);
-  --bg-table-head: rgba(17, 22, 31, 0.9);
-  --bg-table-row-hover: rgba(29, 39, 53, 0.35);
-  --bg-secondary-btn: rgba(22, 27, 34, 0.72);
-  --bg-footer-fade: linear-gradient(180deg, rgba(13, 17, 23, 0) 0%, rgba(10, 14, 20, 0.85) 100%);
-  --bg-modal-overlay: rgba(4, 7, 11, 0.76);
-  --bg-modal: linear-gradient(180deg, #151b24 0%, #10151d 100%);
-  --bg-cta: radial-gradient(ellipse 60% 140% at 88% 0%, rgba(88, 166, 255, 0.16), transparent 62%),
-    linear-gradient(180deg, #131a24, #0f141d);
-  --bg-notice: rgba(88, 166, 255, 0.08);
-  --bg-repo-highlight: radial-gradient(ellipse 90% 120% at 100% 0%, rgba(88, 166, 255, 0.14), transparent 60%),
-    rgba(18, 24, 32, 0.85);
-  --bg-glow-a: rgba(88, 166, 255, 0.1);
-  --bg-glow-b: rgba(63, 185, 80, 0.07);
-  --grid-line: rgba(48, 54, 61, 0.32);
-  --selection-bg: rgba(88, 166, 255, 0.28);
-  --selection-fg: #f5f9ff;
+  --bg-soft-panel: var(--bg-secondary);
+  --bg-soft-panel-2: var(--bg-card);
+  --bg-soft-panel-strong: var(--bg-elevated);
+  --bg-soft-dark: var(--bg-secondary);
+  --bg-hero-fact: var(--bg-primary);
+  --bg-table-head: var(--bg-secondary);
+  --bg-table-row-hover: rgba(244, 244, 245, 0.03);
+  --bg-secondary-btn: transparent;
+  --bg-footer-fade: linear-gradient(180deg, transparent 0%, var(--bg-primary) 100%);
+  --bg-modal-overlay: rgba(0, 0, 0, 0.72);
+  --bg-modal: var(--bg-elevated);
+  --bg-cta: var(--bg-secondary);
+  --bg-notice: var(--bg-secondary);
+  --bg-repo-highlight: var(--bg-card);
 
-  --text-code-inline: #a8c7f0;
-  --text-code-soft: #cfd9e4;
-  --text-link-hover: #8cc4ff;
-  --text-chip-blue: #b9d9ff;
-  --text-chip-green: #9fe0a8;
-  --text-chip-yellow: #e5c070;
-  --text-chip-red: #ffaaa4;
-  --text-accent-soft: #cfe4ff;
-  --text-gold: #e8c887;
-  --text-gold-strong: #f2d79b;
-  --text-gold-link: #ffd98a;
-  --text-decorative: #4d5866;
-  --text-mono-soft: #a9b7c6;
-  --text-sep: #3d444d;
-  --text-warning-soft: #ffbdb8;
-  --text-symlink: #9ccbff;
-  --text-symlink-strong: #cfe4ff;
-  --text-watermark: rgba(230, 237, 243, 0.08);
-  --underline-green: rgba(63, 185, 80, 0.22);
+  /* 背景辉光：极简风里全部归零，令牌保留避免引用断裂 */
+  --bg-glow-a: transparent;
+  --bg-glow-b: transparent;
+  --bg-glow-c: transparent;
+  --bg-glow-d: transparent;
+  --bg-glow-e: transparent;
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --grid-line-strong: rgba(255, 255, 255, 0.05);
+  --scanline-color: transparent;
+  --selection-bg: rgba(244, 244, 245, 0.16);
+  --selection-fg: #ffffff;
 
-  --btn-primary-border: #7cbaff;
-  --btn-primary-hover-bg: #74b6ff;
-  --btn-primary-hover-border: #9cccff;
-  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 28px -16px rgba(88, 166, 255, 0.7);
-}
+  --text-code-inline: #d4d4d8;
+  --text-code-soft: #c8c8cc;
+  --text-link-hover: #ffffff;
+  --text-chip-blue: #d4d4d8;
+  --text-chip-green: #6ee7a0;
+  --text-chip-yellow: #e5c07b;
+  --text-chip-red: #f87171;
+  --text-accent-soft: #f4f4f5;
+  --text-gold: #e5c07b;
+  --text-gold-strong: #f0d6a3;
+  --text-gold-link: #f0d6a3;
+  --text-decorative: #4b4b52;
+  --text-mono-soft: #a1a1a6;
+  --text-sep: #3f3f46;
+  --text-warning-soft: #fca5a5;
+  --text-symlink: #d4d4d8;
+  --text-symlink-strong: #f4f4f5;
+  --text-watermark: rgba(244, 244, 245, 0.06);
+  --underline-green: rgba(110, 231, 160, 0.3);
 
-/* ==========================================================================
-   浅色主题
-   ========================================================================== */
+  /* —— 玻璃 / 描边：极简风下不生效，保留令牌名 —— */
+  --surface-glass: var(--bg-card);
+  --surface-glass-strong: var(--bg-elevated);
+  --glass-blur: blur(0);
+  --border-glow: var(--border);
+  --line-gradient: none;
+  --sheen: none;
+  --glow-sm: none;
+  --glow-md: none;
+  --glow-lg: none;
+  --glow-cyan: none;
+  --glow-green: none;
+  --glow-blue: none;
+  --text-glow-cyan: none;
+  --text-glow-green: none;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-back: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-xfast: 90ms;
+  --dur-slower: 240ms;
+  --dur-loop: 2400ms;
 
-:root[data-theme='light'] {
-  color-scheme: light;
-
-  /* —— 基础色 —— */
-  --bg-primary: #f6f7f9;
-  --bg-secondary: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-hover: #eef2f7;
-  --border: #d5dde6;
-  --border-subtle: #e5e9ef;
-  --border-strong: #b6c1cd;
-  --text-primary: #101828;
-  --text-secondary: #475467;
-  --text-muted: #667085;
-  --accent-blue: #1f6feb;
-  --accent-green: #1a7f37;
-  --accent-yellow: #9a6700;
-  --accent-red: #cf222e;
-  --accent-purple: #8250df;
-
-  --bg-inset: #f1f4f8;
-  --bg-code: #0d1117; /* 代码块在浅色主题里仍保持深色终端质感 */
-  --bg-chip: #f1f5f9;
-  --text-inverse: #ffffff;
-
-  --accent-blue-soft: rgba(31, 111, 235, 0.1);
-  --accent-blue-line: rgba(31, 111, 235, 0.28);
-  --accent-green-soft: rgba(26, 127, 55, 0.1);
-  --accent-green-line: rgba(26, 127, 55, 0.28);
-  --accent-yellow-soft: rgba(154, 103, 0, 0.1);
-  --accent-yellow-line: rgba(154, 103, 0, 0.28);
-  --accent-red-soft: rgba(207, 34, 46, 0.1);
-  --accent-red-line: rgba(207, 34, 46, 0.28);
-
-  /* —— 阴影 —— */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 18px 40px -28px rgba(15, 23, 42, 0.18);
-  --shadow-lg: 0 32px 80px -40px rgba(15, 23, 42, 0.22);
-  --shadow-blue: 0 16px 44px -24px rgba(31, 111, 235, 0.3);
-
-  /* —— 主题语义 —— */
-  --bg-header: rgba(255, 255, 255, 0.82);
-  --bg-header-scrolled: rgba(255, 255, 255, 0.96);
-  --bg-mobile-menu: #ffffff;
-
-  --bg-panel-gradient: linear-gradient(180deg, #ffffff, #fbfcfe);
-  --bg-panel-strong-gradient: linear-gradient(180deg, #f7faff, #eef4fc);
-  --bg-card-gradient: linear-gradient(180deg, #ffffff, #fbfcfe);
-  --bg-card-soft-gradient: linear-gradient(180deg, #ffffff, #f7f9fc);
-  --bg-card-soft-gradient-2: linear-gradient(180deg, #ffffff, #f7f9fc);
-  --bg-card-soft-gradient-3: linear-gradient(180deg, #ffffff, #f7f9fc);
-
-  --bg-soft-panel: #f7f9fc;
-  --bg-soft-panel-2: #f5f8fc;
-  --bg-soft-panel-strong: #eef2f7;
-  --bg-soft-dark: rgba(255, 255, 255, 0.6);
-  --bg-hero-fact: rgba(255, 255, 255, 0.6);
-  --bg-table-head: #f1f5f9;
-  --bg-table-row-hover: rgba(15, 23, 42, 0.035);
-  --bg-secondary-btn: rgba(255, 255, 255, 0.9);
-  --bg-footer-fade: linear-gradient(180deg, rgba(246, 247, 249, 0) 0%, #eef2f7 100%);
-  --bg-modal-overlay: rgba(15, 23, 42, 0.42);
-  --bg-modal: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  --bg-cta: radial-gradient(ellipse 60% 140% at 88% 0%, rgba(31, 111, 235, 0.12), transparent 62%),
-    linear-gradient(180deg, #f7faff, #eef4fc);
-  --bg-notice: #eff6ff;
-  --bg-repo-highlight: radial-gradient(ellipse 90% 120% at 100% 0%, rgba(31, 111, 235, 0.12), transparent 60%),
-    #ffffff;
-  --bg-glow-a: rgba(31, 111, 235, 0.1);
-  --bg-glow-b: rgba(26, 127, 55, 0.07);
-  --grid-line: rgba(15, 23, 42, 0.05);
-  --selection-bg: rgba(31, 111, 235, 0.18);
-  --selection-fg: #0b1220;
-
-  --text-code-inline: #0b4f8a;
-  --text-code-soft: #cfd9e4;
-  --text-link-hover: #0b5bb5;
-  --text-chip-blue: #0b4f8a;
-  --text-chip-green: #166534;
-  --text-chip-yellow: #8a5a00;
-  --text-chip-red: #b42318;
-  --text-accent-soft: #0b4f8a;
-  --text-gold: #8a5a00;
-  --text-gold-strong: #7a4f00;
-  --text-gold-link: #8a5a00;
-  --text-decorative: #d5dee9;
-  --text-mono-soft: #334155;
-  --text-sep: #c3ccd6;
-  --text-warning-soft: #b42318;
-  --text-symlink: #0b4f8a;
-  --text-symlink-strong: #0b4f8a;
-  --text-watermark: rgba(15, 23, 42, 0.06);
-  --underline-green: rgba(26, 127, 55, 0.22);
-
-  --btn-primary-border: #4f8fe8;
-  --btn-primary-hover-bg: #1a63d8;
-  --btn-primary-hover-border: #2f7bef;
-  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 28px -16px rgba(31, 111, 235, 0.5);
+  /* —— 按钮：深色极简风里主按钮用浅灰白，不用刺眼的纯白 —— */
+  --btn-primary-bg: #f4f4f5;
+  --btn-primary-border: #f4f4f5;
+  --btn-primary-hover-bg: #ffffff;
+  --btn-primary-hover-border: #ffffff;
+  --btn-primary-shadow: none;
 }

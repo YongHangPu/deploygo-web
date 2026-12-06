@@ -4,7 +4,6 @@ import { useRoute } from 'vue-router'
 import { NAV_ROUTES } from '@/data/routes'
 import AppIcon from '@/components/AppIcon.vue'
 import BrandMark from '@/components/BrandMark.vue'
-import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const route = useRoute()
 const scrolled = ref(false)
@@ -81,9 +80,9 @@ watch(
 <template>
   <header class="site-header" :class="{ 'is-scrolled': scrolled, 'is-open': menuOpen }">
     <div class="container container--wide site-header__inner">
-      <RouterLink to="/" class="brand" aria-label="deploygo 首页">
+      <RouterLink to="/" class="brand" aria-label="轻舟工作室 首页">
         <BrandMark :size="26" />
-        <span class="brand__name">deploygo</span>
+        <span class="brand__name">轻舟工作室</span>
       </RouterLink>
 
       <nav class="nav" aria-label="主导航">
@@ -100,8 +99,7 @@ watch(
       </nav>
 
       <div class="site-header__actions">
-        <ThemeToggle />
-        <RouterLink to="/download" class="btn btn--primary btn--sm header-cta">
+        <RouterLink to="/download" class="btn btn--secondary btn--sm header-cta">
           下载桌面端
         </RouterLink>
         <button
@@ -143,8 +141,8 @@ watch(
   z-index: var(--z-header);
   border-bottom: 1px solid transparent;
   background: var(--bg-header);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   transition:
     border-color var(--dur) var(--ease),
     background-color var(--dur) var(--ease);
@@ -185,12 +183,12 @@ watch(
 .nav {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav__link {
   position: relative;
-  padding: 7px 11px;
+  padding: 8px 12px;
   border-radius: 6px;
   color: var(--text-secondary);
   font-size: 13.5px;
@@ -202,20 +200,21 @@ watch(
 }
 
 .nav__link:hover {
-  color: var(--text-primary);
-  background: var(--bg-hover);
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
 }
 
 .nav__link.is-active {
-  color: var(--text-primary);
+  color: var(--accent-blue);
 }
 
+/* 激活态：短横条 + 向上扩散的辉光 */
 .nav__link.is-active::after {
   content: '';
   position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: 1px;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
   height: 2px;
   border-radius: 1px;
   background: var(--accent-blue);
@@ -249,8 +248,8 @@ watch(
 }
 
 .menu-toggle:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
+  border-color: var(--accent-blue-line);
+  background: var(--accent-blue-soft);
 }
 
 .mobile-menu {
@@ -300,6 +299,13 @@ watch(
 
   .mobile-menu {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after,
+  .nav__link.is-active::after {
+    transition: none;
   }
 }
 </style>
