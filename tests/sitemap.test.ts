@@ -37,7 +37,8 @@ describe('路由表', () => {
     expect(new Set(SITE_ROUTES.map((route) => route.name)).size).toBe(8)
     for (const route of SITE_ROUTES) {
       expect(route.path.startsWith('/')).toBe(true)
-      expect(route.title).toContain('deploygo')
+      // 标题带产品名或工作室品牌都算合格；首页标题按品牌保留原文案
+      expect(/deploygo|轻舟工作室/.test(route.title)).toBe(true)
       expect(route.description.length).toBeGreaterThan(30)
       expect(route.priority).toBeGreaterThan(0)
       expect(route.priority).toBeLessThanOrEqual(1)
@@ -45,11 +46,16 @@ describe('路由表', () => {
     }
   })
 
-  it('导航项来自路由表且不少于 5 个', () => {
+  it('导航固定为 4 项：功能 / 定价 / 下载 / 文档', () => {
     const navRoutes = SITE_ROUTES.filter((route) => route.nav)
-    expect(navRoutes.length).toBeGreaterThanOrEqual(5)
-    expect(navRoutes.map((route) => route.path)).toContain('/pricing')
-    expect(navRoutes.map((route) => route.path)).toContain('/docs')
+    expect(navRoutes.map((route) => route.path)).toEqual(['/features', '/pricing', '/download', '/docs'])
+  })
+
+  it('更新日志与开源说明不在导航但仍是正式路由', () => {
+    expect(findRouteByPath('/changelog')).toBeDefined()
+    expect(findRouteByPath('/open-source')).toBeDefined()
+    expect(findRouteByPath('/changelog')?.nav).toBeFalsy()
+    expect(findRouteByPath('/open-source')?.nav).toBeFalsy()
   })
 
   it('预渲染清单包含全部页面与 404', () => {

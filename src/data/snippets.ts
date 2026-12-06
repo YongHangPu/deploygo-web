@@ -105,7 +105,7 @@ export const VERSION_JSON_SAMPLE = [
   '}',
 ].join('\n')
 
-/** 零停机发布顺序（与 deploygo 内置流程一致） */
+/** 零停机发布顺序（与桌面端流程一致） */
 export const RELEASE_ORDER_SNIPPET = [
   '[1/3] 同步静态资源（排除 index.html / version.json）',
   '[2/3] 替换 index.html',
@@ -154,25 +154,25 @@ export const INSTALL_NOTES: { platform: string; lines: string[] }[] = [
   {
     platform: 'Windows',
     lines: [
-      '下载 .exe 安装包并运行，按向导完成安装。',
-      '未做代码签名时系统可能提示未知发布者，确认文件来自官方渠道后继续。',
-      '首次启动后在「服务器」页填写 SSH 信息即可开始。',
+      '下载 .exe 安装包，按向导装完即可。',
+      '未做代码签名时系统会提示未知发布者，确认来自官方渠道后继续。',
+      '首次启动在「服务器」页填 SSH 信息。',
     ],
   },
   {
     platform: 'macOS',
     lines: [
-      '按芯片选择 arm64 或 x64 的 .dmg，打开后拖入「应用程序」。',
-      '若提示无法验证开发者，在「系统设置 → 隐私与安全性」中允许打开。',
-      '首次连接服务器同样只需要 SSH 主机、端口与凭据。',
+      '按芯片选 arm64 或 x64 的 .dmg，拖进「应用程序」。',
+      '提示无法验证开发者时，到「系统设置 → 隐私与安全性」允许打开。',
+      '连接服务器只要 SSH 主机、端口与凭据。',
     ],
   },
   {
     platform: 'Linux',
     lines: [
       'AppImage 下载后执行 chmod +x 再运行，免安装。',
-      'deb 包使用 sudo dpkg -i 安装，适合 Debian / Ubuntu。',
-      '需要系统具备可用的 SSH 客户端能力（deploygo 内置连接逻辑）。',
+      'deb 包用 sudo dpkg -i 安装，适合 Debian / Ubuntu。',
+      '系统需要能连 SSH，连接逻辑由 deploygo 负责。',
     ],
   },
 ]

@@ -21,7 +21,11 @@ export interface SiteInfo {
   updatedAt: string
 }
 
-export const SITE_NAME = 'deploygo'
+/** 站点品牌名（工作室主体）；产品名 deploygo 见 FALLBACK_SITE.description */
+export const SITE_NAME = '轻舟工作室'
+
+/** 产品名，用于「品牌出品的产品」这类表述 */
+export const PRODUCT_NAME = 'deploygo'
 
 /** 构建期注入的站点域名；本地开发回退到 localhost，构建部署时请设置 VITE_SITE_URL */
 export const SITE_URL = normalizeSiteUrl(
@@ -49,8 +53,8 @@ export const FALLBACK_SITE: SiteInfo = {
   siteName: SITE_NAME,
   slogan: '让前端发布更稳、更简单',
   description:
-    'deploygo 是一款面向前端静态项目的桌面端部署工具，提供一键部署、版本管理、重复发布拦截与快速回滚能力。',
-  icp: '',
+    '轻舟工作室出品的 deploygo 是面向前端静态项目的桌面端部署工具：一键部署、版本管理、重复发布拦截与快速回滚。',
+  icp: '滇ICP备2026025448号-1',
   contacts: {
     email: '',
     wechat: '',

@@ -26,19 +26,19 @@ export const PLATFORM_META: Record<string, PlatformMeta> = {
   windows: {
     label: 'Windows',
     shortLabel: 'Windows',
-    hint: '适用于 Windows 10 / 11（64 位），安装包为 .exe。',
+    hint: 'Windows 10 / 11（64 位），.exe 安装包。',
     order: 1,
   },
   macos: {
     label: 'macOS',
     shortLabel: 'macOS',
-    hint: '按芯片选择安装包，Apple 芯片选 arm64，Intel 机型选 x64。',
+    hint: '看芯片选：Apple 芯片用 arm64，Intel 用 x64。',
     order: 2,
   },
   linux: {
     label: 'Linux',
     shortLabel: 'Linux',
-    hint: '提供 AppImage 与 deb 两种格式，AppImage 免安装可直接运行。',
+    hint: 'AppImage 免安装直接跑，deb 用于 Debian / Ubuntu。',
     order: 3,
   },
 }
@@ -66,7 +66,7 @@ export const FALLBACK_DOWNLOADS: DownloadItem[] = [
     isPrimary: true,
     enabled: true,
     sortOrder: 1,
-    note: '推荐大多数用户下载',
+    note: '大多数用户下载这个',
   },
   {
     id: 2,
@@ -96,7 +96,7 @@ export const FALLBACK_DOWNLOADS: DownloadItem[] = [
     isPrimary: false,
     enabled: true,
     sortOrder: 3,
-    note: 'Intel 处理器机型',
+    note: 'Intel 芯片机型',
   },
   {
     id: 4,
@@ -111,7 +111,7 @@ export const FALLBACK_DOWNLOADS: DownloadItem[] = [
     isPrimary: true,
     enabled: true,
     sortOrder: 4,
-    note: '免安装，赋予可执行权限后直接运行',
+    note: '免安装，chmod +x 后直接运行',
   },
   {
     id: 5,
@@ -126,7 +126,7 @@ export const FALLBACK_DOWNLOADS: DownloadItem[] = [
     isPrimary: false,
     enabled: true,
     sortOrder: 5,
-    note: 'Debian / Ubuntu 等发行版',
+    note: 'Debian / Ubuntu 发行版',
   },
 ]
 

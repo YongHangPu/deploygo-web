@@ -40,7 +40,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     durationUnit: 'months',
     priceCents: 1500,
     originalPriceCents: 1900,
-    description: '先跑通完整发布链路，按月续费，随时可停。',
+    description: '先跑通完整发布链路，按月续，随时可停。',
     features: [...SHARED_FEATURES, '单机授权，一码一机'],
   },
   {
@@ -50,7 +50,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     durationUnit: 'months',
     priceCents: 3500,
     originalPriceCents: 4500,
-    description: '一个季度内反复发版，折算下来更省一点。',
+    description: '一个季度内反复发版，折算更省。',
     features: [...SHARED_FEATURES, '单机授权，一码一机'],
   },
   {
@@ -61,7 +61,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     priceCents: 9900,
     originalPriceCents: 12900,
     badge: '推荐',
-    description: '适合持续迭代的产品，一整年不用惦记授权。',
+    description: '持续迭代的产品，一整年不用惦记授权。',
     features: [...SHARED_FEATURES, '单机授权，一码一机', '一年内的版本更新'],
   },
   {
@@ -71,7 +71,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     durationUnit: 'months',
     priceCents: 13900,
     originalPriceCents: 19800,
-    description: '长期维护的项目，一次覆盖两个年度周期。',
+    description: '长期维护的项目，一次覆盖两个年度。',
     features: [...SHARED_FEATURES, '单机授权，一码一机', '两年内的版本更新'],
   },
   {
@@ -81,7 +81,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     durationUnit: 'months',
     priceCents: 16900,
     originalPriceCents: 29700,
-    description: '交付周期长的项目，把授权成本压到最低。',
+    description: '交付周期长的项目，授权成本更低。',
     features: [...SHARED_FEATURES, '单机授权，一码一机', '三年内的版本更新'],
   },
   {
@@ -93,7 +93,7 @@ const PLAN_SEEDS: PlanSeed[] = [
     originalPriceCents: 39900,
     isLifetime: true,
     badge: '一次买断',
-    description: '一次买断，授权长期有效，适合长期自用。',
+    description: '一次买断，长期有效，适合长期自用。',
     features: [...SHARED_FEATURES, '单机授权，一码一机', '授权长期有效'],
   },
 ]

@@ -44,12 +44,12 @@ export interface FrameworkTab {
 }
 
 export const FRAMEWORK_TABS: FrameworkTab[] = [
-  { key: 'vue3', label: 'Vue 3', hint: '提供 TypeScript 与 JavaScript 两种写法，下载后放到 components 目录。' },
-  { key: 'vue2', label: 'Vue 2', hint: 'Options API 写法，兼容 Vue 2.6 / 2.7。' },
-  { key: 'react', label: 'React', hint: 'TSX 组件，函数式写法，无额外依赖。' },
-  { key: 'angular', label: 'Angular', hint: 'Standalone 组件，直接加入 imports。' },
+  { key: 'vue3', label: 'Vue 3', hint: 'TS 和 JS 两种写法，下载后放进 components。' },
+  { key: 'vue2', label: 'Vue 2', hint: 'Options API，兼容 Vue 2.6 / 2.7。' },
+  { key: 'react', label: 'React', hint: 'TSX 函数组件，没有额外依赖。' },
+  { key: 'angular', label: 'Angular', hint: 'Standalone 组件，加进 imports 即可。' },
   { key: 'svelte', label: 'Svelte', hint: '单文件组件，Svelte 3 及以上可用。' },
-  { key: 'js', label: '纯 JS', hint: '零依赖脚本，传统多页站点也可以直接引入。' },
+  { key: 'js', label: '纯 JS', hint: '零依赖脚本，多页站点可直接引入。' },
 ]
 
 function byteLength(source: string): number {
@@ -96,7 +96,7 @@ const SEEDS: TemplateSeed[] = [
     repoFileName: 'VersionUpdateNotification.vue2.ts',
     downloadName: 'VersionUpdateNotification.vue',
     source: vue2TsSource,
-    note: 'Vue 2 + TypeScript，使用 @Component 装饰器风格。',
+    note: 'Vue 2 + TypeScript，用 @Component 装饰器。',
   },
   {
     key: 'vue2-js',
@@ -116,7 +116,7 @@ const SEEDS: TemplateSeed[] = [
     repoFileName: 'VersionUpdateNotification.tsx',
     downloadName: 'VersionUpdateNotification.tsx',
     source: reactSource,
-    note: '函数式组件，使用 useState / useEffect，无第三方依赖。',
+    note: '函数组件，用 useState / useEffect，无第三方依赖。',
   },
   {
     key: 'angular',
@@ -126,7 +126,7 @@ const SEEDS: TemplateSeed[] = [
     repoFileName: 'VersionUpdateNotification.angular.ts',
     downloadName: 'version-update-notification.component.ts',
     source: angularSource,
-    note: 'Standalone 组件，加入 imports 即可在模板中使用。',
+    note: 'Standalone 组件，加进 imports 就能在模板里用。',
   },
   {
     key: 'svelte',
