@@ -13,6 +13,20 @@ function asString(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value : fallback
 }
 
+/**
+ * 非空字符串兜底：后端字段为空串时仍使用 fallback。
+ *
+ * 与 asString 的区别：asString 把空串视为有效值（返回 ''），
+ * 适合「后端明确想清空」的字段。但站点品牌名、ICP 备案号这类
+ * 必须始终有值的字段，用空串覆盖会导致:
+ *   - 预渲染 HTML 里有的内容，客户端接管后被 v-if 移除（备案号消失）
+ *   - 品牌名回退成空，页脚/标题出现空白
+ * 故这类字段改用本函数：只有后端给出非空值才覆盖。
+ */
+function asNonEmptyString(value: unknown, fallback: string): string {
+  return typeof value === 'string' && value.trim() !== '' ? value : fallback
+}
+
 function asNumber(value: unknown, fallback = 0): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback
 }
@@ -22,10 +36,10 @@ export async function fetchSite(): Promise<SiteInfo | null> {
   const { data } = await http.get<Partial<SiteInfo>>('/public/site')
   if (!data) return null
   return {
-    siteName: asString(data.siteName, FALLBACK_SITE.siteName),
-    slogan: asString(data.slogan, FALLBACK_SITE.slogan),
-    description: asString(data.description, FALLBACK_SITE.description),
-    icp: asString(data.icp, FALLBACK_SITE.icp),
+    siteName: asNonEmptyString(data.siteName, FALLBACK_SITE.siteName),
+    slogan: asNonEmptyString(data.slogan, FALLBACK_SITE.slogan),
+    description: asNonEmptyString(data.description, FALLBACK_SITE.description),
+    icp: asNonEmptyString(data.icp, FALLBACK_SITE.icp),
     contacts: {
       email: asString(data.contacts?.email),
       wechat: asString(data.contacts?.wechat),
