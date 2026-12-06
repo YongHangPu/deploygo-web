@@ -3,11 +3,15 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
+# 走国内镜像：服务器直连 registry.npmjs.org 常因 IPv6 解析超时（单包 10~40s，易触发构建超时）。
+# npm_config_registry 供 npm 使用（装 pnpm 本身）；pnpm 不读该环境变量，靠下方 COPY 的 .npmrc。
+ENV npm_config_registry=https://registry.npmmirror.com
+
 # 使用与仓库一致的 pnpm 版本（package.json packageManager: pnpm@11.24.0）
 RUN npm install -g pnpm@11.24.0
 
-# 先只安装依赖，利用镜像层缓存
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# 先只安装依赖，利用镜像层缓存（.npmrc 让 pnpm 走 npmmirror）
+COPY .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .

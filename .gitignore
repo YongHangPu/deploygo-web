@@ -23,3 +23,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# 本地截图调试产物（不入库）
+.shots/
